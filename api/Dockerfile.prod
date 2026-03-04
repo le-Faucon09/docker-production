@@ -1,0 +1,8 @@
+FROM node:lts-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm install --only=production
+RUN npm i pm2 -g
+COPY . .
+EXPOSE 80
+CMD [ "npm", "run", "prod" ]
